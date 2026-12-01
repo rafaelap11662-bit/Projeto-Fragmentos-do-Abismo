@@ -13,4 +13,8 @@ MonoBehaviour:
   m_Name: BarreiraTrancadaCN3
   m_EditorClassIdentifier: Assembly-CSharp::DialogData
   talkScript:
-  - texto: Vou precisar de um fragmento chave
+  - texto: "Noah:\n\tOutra barreira com esse mesmo selo..."
+  - texto: "Noah:\n\tJ\xE1 conhe\xE7o essa energia. Deve existir \n\talgum cristal
+      capaz de desfaz\xEA-la."
+  - texto: "Noah:\n\tJ\xE1 conhe\xE7o essa energia. Deve existir \n\talgum cristal
+      capaz de desfaz\xEA-la."

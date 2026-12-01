@@ -13,4 +13,7 @@ MonoBehaviour:
   m_Name: ChaveColetada CN2
   m_EditorClassIdentifier: Assembly-CSharp::DialogData
   talkScript:
-  - texto: Um fragmento vermelho??
+  - texto: "Noah:\n\tEsse cristal... sua energia \xE9 diferente."
+  - texto: "Noah:\n\tMas h\xE1 algo familiar nele..."
+  - texto: "Noah:\n\t\xC9 como se essa energia pudesse reagir\n\tcom algum tipo de
+      selo m\xE1gico."

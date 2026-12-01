@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public class Armadilhas : MonoBehaviour
@@ -5,53 +6,54 @@ public class Armadilhas : MonoBehaviour
     [Header("Sons da armadilha")]
     [SerializeField] private AudioClip somAtivacao;
     [SerializeField] private bool iniciarSomAutomaticamente;
+    [SerializeField] private AudioSource audioAtual;
 
     [Header("Configurações de áudio")]
     [SerializeField, Range(0f, 1f)] private float volume = 0.001f;
     [SerializeField] private float distanciaMinima = 10f;
     [SerializeField] private float distanciaMaxima = 20f;
 
-    [Header("Som continuo (FireBox)")]
-    [SerializeField] private Transform pontoDoSomFire;
-    [SerializeField] private AudioClip somFireBox;
-
-    private AudioSource audioAtual;
+    private void Awake()
+    {
+        if (audioAtual == null)
+            audioAtual = GetComponent<AudioSource>();
+    }
 
     private void Start()
     {
         if (iniciarSomAutomaticamente && somAtivacao != null)
         {
-            audioAtual = AudioManager.Instance.TocarSomArmadilhaContinua( somAtivacao, transform, volume, distanciaMinima, distanciaMaxima);
+            IniciarSomContinuo();
         }
     }
 
-
     public void IniciarSomContinuo()
     {
-        if (audioAtual != null && audioAtual.isPlaying)
+        if (audioAtual == null || somAtivacao == null)
             return;
 
-        if (AudioManager.Instance != null && somFireBox != null && pontoDoSomFire != null)
+        if (AudioManager.Instance != null)
         {
-            audioAtual = AudioManager.Instance.TocarSomArmadilhaContinua( somFireBox,pontoDoSomFire,volume,distanciaMinima,distanciaMaxima);
+            AudioManager.Instance.TocarSomArmadilhaContinua( audioAtual, somAtivacao, volume, distanciaMinima, distanciaMaxima);
         }
     }
 
     public void PararSomContinuo()
     {
-        if (audioAtual != null)
+        if (AudioManager.Instance != null)
         {
-            audioAtual.Stop();
-            Destroy(audioAtual.gameObject);
-            audioAtual = null;
+            AudioManager.Instance.PararSomArmadilha(audioAtual);
         }
     }
 
     public void TocarSomAtivacao()
     {
-        if (AudioManager.Instance != null && somAtivacao != null)
+        if (audioAtual == null || somAtivacao == null)
+            return;
+
+        if (AudioManager.Instance != null)
         {
-            AudioManager.Instance.TocarSomArmadilha(somAtivacao,transform.position);
+            AudioManager.Instance.TocarSomArmadilha( audioAtual, somAtivacao, volume, distanciaMinima, distanciaMaxima);
         }
     }
 }

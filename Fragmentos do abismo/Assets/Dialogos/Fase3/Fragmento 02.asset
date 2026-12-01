@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bea460737b0922b45b8a5cbb9b1a0d61, type: 3}
+  m_Name: Fragmento 02
+  m_EditorClassIdentifier: Assembly-CSharp::DialogData
+  talkScript:
+  - texto: "Voz Desconhecida:\n\tSeu poder nos alimentar\xE1."
+  - texto: "Noah:\n\tEnt\xE3o foi isso que aconteceu..."
+  - texto: "Noah:\n\tMinha ess\xEAncia foi dividida \n\te espalhada por este lugar."
+  - texto: "Noah:\n\tEstes Fragmentos de cristais... \n\ts\xE3o partes de mim."
+  - texto: "Noah:\n\tPreciso recuperar o que foi tirado de mim."

@@ -1,3 +1,4 @@
+
 using System.Collections;
 using UnityEngine;
 
@@ -13,43 +14,50 @@ public class FallBlock : MonoBehaviour
 
     [Header("Sons da armadilha")]
     [SerializeField] private AudioClip SomFallBlock;
+    [SerializeField] private AudioSource audioAtual;
 
     [Header("Configurações de áudio")]
     [SerializeField, Range(0f, 1f)] private float volume = 1f;
     [SerializeField] private float distanciaMinima = 10f;
     [SerializeField] private float distanciaMaxima = 20f;
 
-
     void Awake()
     {
         anim = GetComponent<Animator>();
         col = GetComponent<Collider2D>();
         sr = GetComponent<SpriteRenderer>();
+
+        if (audioAtual == null)
+            audioAtual = GetComponent<AudioSource>();
     }
 
     private void OnCollisionEnter2D(Collision2D collider2D)
     {
-        if(collider2D.gameObject.tag == "Player" && !ativado)
+        if (collider2D.gameObject.CompareTag("Player") && !ativado)
         {
             anim.SetTrigger("FallBlock");
-            AudioManager.Instance.TocarSomArmadilha(SomFallBlock, transform.position, volume, distanciaMinima, distanciaMaxima);
+
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.TocarSomArmadilha(audioAtual, SomFallBlock, volume, distanciaMinima, distanciaMaxima);
+            }
+
             ativado = true;
         }
     }
 
-    public void DesativarColisor() //animator event
+    public void DesativarColisor()
     {
         col.enabled = false;
     }
 
-    public void DesativarSprite() //animator event
+    public void DesativarSprite()
     {
         sr.enabled = false;
-        anim.SetTrigger("IntBlock");        
-        
+        anim.SetTrigger("IntBlock");
+
         StartCoroutine(VoltarBloco());
     }
-
 
     private IEnumerator VoltarBloco()
     {
@@ -60,12 +68,4 @@ public class FallBlock : MonoBehaviour
 
         ativado = false;
     }
-
-
-
-
-
-
-
-
 }

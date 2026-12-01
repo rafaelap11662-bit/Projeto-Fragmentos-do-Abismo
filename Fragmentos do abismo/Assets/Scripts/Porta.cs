@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-
 public class Porta : MonoBehaviour
 {
     [Header("Próxima fase")]
@@ -14,9 +13,10 @@ public class Porta : MonoBehaviour
     [SerializeField] private Sprite portaAberta;
 
     [Header("Caixa de Texto")]
-    [SerializeField] private DialogData dialogData; 
+    [SerializeField] private DialogData dialogData;
 
     private bool estaAberta = false;
+    private bool carregandoCena = false;
 
     private void Start()
     {
@@ -39,18 +39,38 @@ public class Porta : MonoBehaviour
         Debug.Log("Porta aberta!");
     }
 
-    void OnTriggerEnter2D(Collider2D collider) // detecta a se o player tem a quantidade de Fragmentos necessarios para passar de fase
+    private void OnTriggerEnter2D(Collider2D collider)
     {
-        if (collider.gameObject.tag == "Player")
+        if (!collider.CompareTag("Player"))
+            return;
+
+        if (carregandoCena)
+            return;
+
+        if (estaAberta)
         {
-            if (estaAberta)
+            if (string.IsNullOrEmpty(nomeProximaFase))
             {
+                Debug.LogError("Nome da próxima fase não foi configurado!");
+                return;
+            }
+
+            carregandoCena = true;
+
+            Debug.Log("Iniciando carregamento: " + nomeProximaFase);
+
+            AsyncOperation operacao =
                 SceneManager.LoadSceneAsync(nomeProximaFase);
-            }
-            else
+
+            if (operacao == null)
             {
-                SistemaDialog.Instance.StartDialog(dialogData);
+                carregandoCena = false;
+                Debug.LogError("Não foi possível carregar a próxima fase!");
             }
+        }
+        else
+        {
+            SistemaDialog.Instance.StartDialog(dialogData);
         }
     }
 }

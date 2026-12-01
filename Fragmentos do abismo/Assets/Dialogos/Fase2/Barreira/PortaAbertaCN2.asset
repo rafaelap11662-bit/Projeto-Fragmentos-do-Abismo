@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: PortaAbertaCN2
   m_EditorClassIdentifier: Assembly-CSharp::DialogData
   talkScript:
-  - texto: "Ent\xE3o era para isso que servia aquele fragmento... sua energia abre
-      a barreira."
+  - texto: "Noah:\n\t\xC9 isso! A energia do cristal est\xE1\n\treagindo com a barreira."
+  - texto: "Noah:\n\tAgora entendo... esse fragmento\n\t\xE9 capaz de liberar o caminho!"

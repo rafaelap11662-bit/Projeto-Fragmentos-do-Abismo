@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: FragmentoChaveCN3
   m_EditorClassIdentifier: Assembly-CSharp::DialogData
   talkScript:
-  - texto: Ah chave!!
+  - texto: "Noah:\n\tJ\xE1 sei como fazer isso."

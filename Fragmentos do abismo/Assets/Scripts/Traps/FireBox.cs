@@ -15,7 +15,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
     void FogoAtivado()
     {
         Fire.SetActive(true);
-        armadilhas.IniciarSomContinuo();
+        armadilhas.TocarSomAtivacao();
     }
     
     void FogoDesativado()

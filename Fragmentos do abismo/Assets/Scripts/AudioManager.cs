@@ -26,12 +26,22 @@ public class AudioManager : MonoBehaviour
     [Header("Musicas")]
     [SerializeField] private AudioClip musicas;
 
+    private AudioSource somArmadilha;
+    private GameObject objetoSomArmadilha;
+
 
     private bool corridaBloqueada = false;
 
     private void Awake()
     {
         Instance = this;
+
+        objetoSomArmadilha = new GameObject("SomArmadilha");
+        somArmadilha = objetoSomArmadilha.AddComponent<AudioSource>();
+
+        somArmadilha.spatialBlend = 1f;
+        somArmadilha.rolloffMode = AudioRolloffMode.Linear;
+        somArmadilha.dopplerLevel = 0f;
     }
 
     public void TocarSomSFXJogador(AudioClip som)
@@ -141,16 +151,10 @@ public class AudioManager : MonoBehaviour
 
 // =========================== Função para tocar o som das Armadilhas ==========================
 
-    public void TocarSomArmadilha( AudioClip som, Vector3 posicao, float volume = 1f, float distanciaMinima = 10f, float distanciaMaxima = 20f)
+    public void TocarSomArmadilha(AudioSource fonte, AudioClip som, float volume = 1f, float distanciaMinima = 10f, float distanciaMaxima = 20f)
     {
-        if (som == null) return;
+        if (fonte == null || som == null) return;
 
-        GameObject objetoSom = new GameObject("SomArmadilha");
-        objetoSom.transform.position = posicao;
-
-        AudioSource fonte = objetoSom.AddComponent<AudioSource>();
-
-        fonte.clip = som;
         fonte.spatialBlend = 1f;
         fonte.volume = volume;
         fonte.minDistance = distanciaMinima;
@@ -158,18 +162,12 @@ public class AudioManager : MonoBehaviour
         fonte.rolloffMode = AudioRolloffMode.Linear;
         fonte.dopplerLevel = 0f;
 
-        fonte.Play();
-
-        Destroy(objetoSom, som.length + 0.2f);
+        fonte.PlayOneShot(som);
     }
 
-    public AudioSource TocarSomArmadilhaContinua(AudioClip som, Transform posicao, float volume = 1f, float distanciaMinima = 10f, float distanciaMaxima = 20f)
+    public void TocarSomArmadilhaContinua(AudioSource fonte, AudioClip som, float volume = 1f, float distanciaMinima = 10f, float distanciaMaxima = 20f)
     {
-
-        GameObject objetoSom = new GameObject("SomContinuo");
-        objetoSom.transform.position = posicao.position;
-        objetoSom.transform.SetParent(posicao);
-        AudioSource fonte = objetoSom.AddComponent<AudioSource>();
+        if (fonte == null || som == null) return;
 
         fonte.clip = som;
         fonte.loop = true;
@@ -181,10 +179,16 @@ public class AudioManager : MonoBehaviour
         fonte.rolloffMode = AudioRolloffMode.Linear;
         fonte.dopplerLevel = 0f;
 
-        fonte.Play();
+        if (!fonte.isPlaying)
+            fonte.Play();
+    }
 
-        return fonte;
+    public void PararSomArmadilha(AudioSource fonte)
+    {
+        if (fonte == null) return;
 
+        fonte.Stop();
+        fonte.loop = false;
     }
 
     // =========================== Função para tocar o som da UI (Interface) ==========================

@@ -100,7 +100,7 @@ public class jogador : MonoBehaviour
     {
         if(KBCount < 0)                                                         // Verifica se o tempo do Knockback acabou
         {
-            KBforce = kbForceNormal;
+            KBforce = kbForceNormal; 
             Move();                                                             // Permite o jogador se mover normalmente
         }
         else
@@ -155,13 +155,14 @@ public class jogador : MonoBehaviour
     }
 
 
-    void JumpAnim()                 // Animação do pulo
+    void JumpAnim()     
     {
         anim.SetFloat("VerticalAnim", rbPlayer.linearVelocity.y);
         anim.SetBool("groundCheck", inFloor);
     }
 
-    public void BloquearPulo(float tempo)
+
+    public void BloquearPulo(float tempo) // chamado no GameController por causa do controle 
     {
         tempoBloqueioPulo = tempo;
         isJump = false;

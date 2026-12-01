@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: BarreiraAbertaCN3
   m_EditorClassIdentifier: Assembly-CSharp::DialogData
   talkScript:
-  - texto: Perfeito!!
+  - texto: "Noah:\n\tA energia est\xE1 reagindo! O caminho est\xE1 livre."

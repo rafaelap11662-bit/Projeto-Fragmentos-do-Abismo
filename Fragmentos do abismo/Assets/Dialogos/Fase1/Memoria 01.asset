@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Memoria 01
   m_EditorClassIdentifier: Assembly-CSharp::DialogData
   talkScript:
-  - texto: "deficil \t"
-  - texto: 'triste
-
-'
+  - texto: "Uma breve vis\xE3o de um lugar em chamas surge na mente de Noah."
+  - texto: "Noah:\n\tEsse lugar... eu conhe\xE7o..."
+  - texto: "Noah:\n\tH\xE1 fogo por toda parte... pessoas correndo...\t"
+  - texto: "Noah:\n\tEu tentei chegar at\xE9 elas, mas n\xE3o consegui..."

@@ -28,7 +28,6 @@ public class GameController : MonoBehaviour
     [Header("Sons da Interface")]
     [SerializeField] private  AudioClip somBotao;
     [SerializeField] private  AudioClip somGameOver;
-    [SerializeField] private  AudioClip somPause;
 
     
     void Start()
@@ -41,6 +40,7 @@ public class GameController : MonoBehaviour
         //ResetarSave();
         SalvarJogo(SceneManager.GetActiveScene().name);
     }
+    
     
     void Update()
     {
@@ -55,6 +55,7 @@ public class GameController : MonoBehaviour
     {
         scoreText.text = totalScore.ToString();
     }
+
 
     public void UpdateMortesText()
     {
@@ -75,6 +76,7 @@ public class GameController : MonoBehaviour
         }
         Debug.Log("Jogo salvo! Fase atual: " + nomeFase);
     }
+
 
     public void ResetarSave()
     {
@@ -105,6 +107,7 @@ public class GameController : MonoBehaviour
         coracao.isDead = false;
     }
 
+
      public void registrarMorte() 
     {
         
@@ -119,6 +122,7 @@ public class GameController : MonoBehaviour
             }
         }
     }
+
 
     public void BotaoReiniciar() //Botao reiniciar do painel GameOver
     {
@@ -157,7 +161,11 @@ public class GameController : MonoBehaviour
 
         if (AudioManager.Instance != null)
         AudioManager.Instance.TocarSomInterface(somGameOver);
+
+        bool pausado = Time.timeScale == 0;
+        AudioManager.Instance.PausarSonsContinuos(pausado);
     }
+
 
     public void AlternarPause() //botao Continuar do pause
     {
@@ -179,6 +187,7 @@ public class GameController : MonoBehaviour
         bool pausado = Time.timeScale == 0;
         AudioManager.Instance.PausarSonsContinuos(pausado);
     }
+
     
     public void BotaoMenu() //botao MENU do pause
     {

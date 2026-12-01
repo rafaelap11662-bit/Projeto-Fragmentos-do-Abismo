@@ -276,7 +276,7 @@ public class Boss : MonoBehaviour
 
         if (PlayerCollider != null)
         {
-            jogador player = PlayerCollider.GetComponent<jogador>(); 
+            jogador player = PlayerCollider.GetComponentInParent<jogador>(); 
             
             if(player != null) 
             {

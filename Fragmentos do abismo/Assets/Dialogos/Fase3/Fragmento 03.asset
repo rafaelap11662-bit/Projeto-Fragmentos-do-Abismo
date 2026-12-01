@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bea460737b0922b45b8a5cbb9b1a0d61, type: 3}
+  m_Name: Fragmento 03
+  m_EditorClassIdentifier: Assembly-CSharp::DialogData
+  talkScript:
+  - texto: "Noah:\n\tAgora... eu me lembro de tudo.\n\tAquela voz era sua."
+  - texto: "Noah:\n\tEu era um aventureiro e dediquei \n\tminha vida a enfrentar
+      criaturas \n\tdas trevas."
+  - texto: "Noah:\n\tFoi esse dem\xF4nio que me trouxe \n\tat\xE9 esta masmorra."
+  - texto: "Noah: \n\tMas minhas mem\xF3rias... minha for\xE7a... \n\ttudo isso sempre
+      pertenceu a mim."
+  - texto: "Noah: \n\tEu recuperei quem sou."
+  - texto: "Noah: \n\tEsta masmorra n\xE3o ser\xE1 mais minha pris\xE3o."
