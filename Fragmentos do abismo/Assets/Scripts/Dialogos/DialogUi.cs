@@ -46,7 +46,7 @@ public class DialogUi : MonoBehaviour
         if(caixaTexto != null && caixaTextoInverso != null)
         {
             AudioManager.Instance.TocarCaixaTexto(caixaTexto);
-            AudioManager.Instance.BloquearCorrida();
+            AudioManager.Instance.PararCorrida();
         }
         
     }
@@ -59,7 +59,7 @@ public class DialogUi : MonoBehaviour
         if(caixaTexto != null && caixaTextoInverso != null)
         {
             AudioManager.Instance.TocarCaixaTexto(caixaTexto);
-            AudioManager.Instance.BloquearCorrida();
+            AudioManager.Instance.PararCorrida();
         }
     }
 }

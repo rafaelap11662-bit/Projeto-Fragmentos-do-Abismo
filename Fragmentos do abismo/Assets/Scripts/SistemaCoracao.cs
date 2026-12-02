@@ -38,9 +38,9 @@ public class SistemaCoracao : MonoBehaviour
         }
     }
      
-    void StatusMorte() // Verifica se o jogador morreu e executa as ações correspondentes
+    void StatusMorte()
     {
-        if (vida <= 0 && !isDead) // Verifica se a vida é menor ou igual a 0 e se o jogador ainda não está marcado como morto
+        if (vida <= 0 && !isDead)
         {
             isDead = true;
             GameController.instance.registrarMorte();

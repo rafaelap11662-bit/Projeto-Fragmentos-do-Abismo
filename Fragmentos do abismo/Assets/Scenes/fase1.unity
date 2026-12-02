@@ -32308,8 +32308,7 @@ MonoBehaviour:
   mortes: 0
   bossArenaAtiva: {fileID: 0}
   somBotao: {fileID: 8300000, guid: b0fe3af003bcecd429dfabb8681bc25e, type: 3}
-  somGameOver: {fileID: 0}
-  somPause: {fileID: 0}
+  somGameOver: {fileID: 8300000, guid: 10138f2c89af6424bbbdeefb06b2edea, type: 3}
 --- !u!4 &1706000038
 Transform:
   m_ObjectHideFlags: 0

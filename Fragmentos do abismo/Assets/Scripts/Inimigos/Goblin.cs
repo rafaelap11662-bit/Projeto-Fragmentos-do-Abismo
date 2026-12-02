@@ -7,7 +7,6 @@ public class Goblin : MonoBehaviour
 
     [SerializeField] private float perseguicao = 3f;
     [SerializeField] private float speed;
-    [SerializeField] private bool ground = true;
     [SerializeField] private SpriteRenderer sprite;
     [SerializeField] private Animator anim;
     [SerializeField] private Transform ataquePoint;
@@ -21,7 +20,7 @@ public class Goblin : MonoBehaviour
 
     [Header("Ataque")]
     [SerializeField] private float ataqueRange;
-    [SerializeField] private LayerMask PlayerLayer;
+    [SerializeField] private LayerMask playerLayer;
     [SerializeField] private int dano;
     private bool atacando = false;    
 
@@ -33,11 +32,12 @@ public class Goblin : MonoBehaviour
 
     [Header ("Som do Goblin")]
     [SerializeField] private AudioClip somCorrida;
+    [SerializeField] private AudioSource audioAtual;
     [SerializeField] private float volume = 0.3f;
     [SerializeField] private float somDistanciaMinima = 2f;
     [SerializeField] private float somdistanciaMaxima = 15f;
 
-    private AudioSource audioGoblin;
+  
 
     private void Start()
     {
@@ -47,7 +47,7 @@ public class Goblin : MonoBehaviour
 
         if (somCorrida != null && AudioManager.Instance != null)
         {
-            audioGoblin = AudioManager.Instance.TocarSomObjetos(somCorrida, transform, volume, somDistanciaMinima, somdistanciaMaxima);
+            AudioManager.Instance.TocarSomObjetos(audioAtual, somCorrida, volume, somDistanciaMinima, somdistanciaMaxima);
         }
     }
 
@@ -55,7 +55,7 @@ public class Goblin : MonoBehaviour
     {
         if(morteInimigo != null && morteInimigo.morto == true)
         {
-            PararSom();
+            AudioManager.Instance.PararSomObjetos(audioAtual);
             return;
         }
 
@@ -102,17 +102,18 @@ public class Goblin : MonoBehaviour
 
     private void ProcurarPlayer()
     {
-    Collider2D[] colisores = Physics2D.OverlapCircleAll(transform.position,visao);
+        Collider2D colisor = Physics2D.OverlapCircle( transform.position, visao, playerLayer);
 
-    foreach (Collider2D colisor in colisores)
-    {
-        if (colisor.CompareTag("Player"))
+        if (colisor != null)
         {
-            alvo = colisor.transform;
-            return;
-        }
-    }
+            jogador playerEncontrado = colisor.GetComponentInParent<jogador>();
 
+            if (playerEncontrado != null)
+            {
+                alvo = playerEncontrado.transform;
+                return;
+            }
+        }
         alvo = null;
     }
 
@@ -152,7 +153,7 @@ public class Goblin : MonoBehaviour
 
     public void AtacarPlayer()
     {
-        Collider2D PlayerCollider = Physics2D.OverlapCircle(ataquePoint.position, ataqueRange, PlayerLayer);
+        Collider2D PlayerCollider = Physics2D.OverlapCircle(ataquePoint.position, ataqueRange, playerLayer);
         
         if (PlayerCollider != null)
         {
@@ -191,20 +192,5 @@ public class Goblin : MonoBehaviour
     private bool DetectarParede()
     {
         return Physics2D.Raycast(wallCheck.position, transform.right, wallDistance, wallLayer);
-    }
-
-    private void PararSom()
-    {
-        if (audioGoblin != null)
-        {
-            audioGoblin.Stop();
-            Destroy(audioGoblin.gameObject);
-            audioGoblin = null;
-        }
-    }
-
-    private void OnDestroy()
-    {
-        PararSom();
     }
 }

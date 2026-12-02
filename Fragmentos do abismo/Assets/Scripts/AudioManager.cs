@@ -30,23 +30,15 @@ public class AudioManager : MonoBehaviour
     private GameObject objetoSomArmadilha;
 
 
-    private bool corridaBloqueada = false;
 
     private void Awake()
     {
         Instance = this;
-
-        objetoSomArmadilha = new GameObject("SomArmadilha");
-        somArmadilha = objetoSomArmadilha.AddComponent<AudioSource>();
-
-        somArmadilha.spatialBlend = 1f;
-        somArmadilha.rolloffMode = AudioRolloffMode.Linear;
-        somArmadilha.dopplerLevel = 0f;
     }
-
-    public void TocarSomSFXJogador(AudioClip som)
+    
+    public void TocarSomSFXJogador(AudioClip som) //chamado em AtackPlayer
     {
-        sfxJogador.PlayOneShot(som);
+        sfxJogador.PlayOneShot(som); 
     }
 
     public void TocarSomInimigo(AudioClip som)
@@ -59,10 +51,6 @@ public class AudioManager : MonoBehaviour
         somInterface.PlayOneShot(som);
     }
 
-    public void TocarSomBackGround(AudioClip som)
-    {
-        backGround.PlayOneShot(som);
-    }
     public void TocarSomDoObjeto(AudioClip som)
     {
         somDoObjeto.PlayOneShot(som);
@@ -106,17 +94,6 @@ public class AudioManager : MonoBehaviour
             somJogador.Stop();
             somJogador.loop = false;
         }
-    }
-
-    public void BloquearCorrida()
-    {
-        corridaBloqueada = true;
-        PararCorrida();
-    }
-
-    public void LiberarCorrida()
-    {
-        corridaBloqueada = false;
     }
 
     public void TocarPulo()
@@ -259,28 +236,38 @@ public class AudioManager : MonoBehaviour
 
     //========================== Função para tocar o som de objetos  ==========================
 
-    public AudioSource TocarSomObjetos(AudioClip som, Transform posicao, float volume = 1f, float distanciaMinima = 10f, float distanciaMaxima = 20f)
+    public void TocarSomObjetos( AudioSource fonte, AudioClip som, float volume = 1f, float distanciaMinima = 10f, float distanciaMaxima = 20f)
     {
+        if (fonte == null || som == null)
+            return;
 
-        GameObject objetoSom = new GameObject("SomContinuo");
-        objetoSom.transform.position = posicao.position;
-        objetoSom.transform.SetParent(posicao);
-        AudioSource fonte = objetoSom.AddComponent<AudioSource>();
+        if (fonte.isPlaying && fonte.clip == som)
+            return;
 
         fonte.clip = som;
         fonte.loop = true;
         fonte.playOnAwake = false;
+
         fonte.spatialBlend = 1f;
         fonte.volume = volume;
+
         fonte.minDistance = distanciaMinima;
         fonte.maxDistance = distanciaMaxima;
+
         fonte.rolloffMode = AudioRolloffMode.Linear;
         fonte.dopplerLevel = 0f;
 
         fonte.Play();
+    }
 
-        return fonte;
+    public void PararSomObjetos(AudioSource fonte)
+    {
+        if (fonte == null)
+            return;
 
+        fonte.Stop();
+        fonte.loop = false;
+        fonte.clip = null;
     }
 
 }

@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class slime : MonoBehaviour
@@ -11,6 +12,7 @@ public class slime : MonoBehaviour
     [SerializeField] private LayerMask groundLayer;
 
     [Header("Som do Slime")]
+    [SerializeField] private AudioSource audioAtual;
     [SerializeField] private AudioClip somAndando;
     [SerializeField] private float volume = 0.3f;
     [SerializeField] private float distanciaMinima = 3f;
@@ -18,7 +20,6 @@ public class slime : MonoBehaviour
 
 
     private MorteInimigo morteInimigo;
-    private AudioSource audioSlime;
 
 
     private void Awake()
@@ -28,9 +29,9 @@ public class slime : MonoBehaviour
 
     private void Start()
     {
-        if (somAndando != null && AudioManager.Instance != null)
+        if (somAndando != null && audioAtual != null)
         {
-            audioSlime = AudioManager.Instance.TocarSomObjetos(somAndando, transform, volume, distanciaMinima, distanciaMaxima);
+            AudioManager.Instance.TocarSomObjetos(audioAtual, somAndando, volume, distanciaMinima, distanciaMaxima);
         }
     }
 
@@ -38,7 +39,7 @@ public class slime : MonoBehaviour
     {
         if (morteInimigo != null && morteInimigo.morto == true)
         {
-            PararSom();
+            AudioManager.Instance.PararSomObjetos(audioAtual);
             return;
         }
 
@@ -91,20 +92,5 @@ public class slime : MonoBehaviour
             speed *= -1;
             Flip();
         }
-    }
-    
-    private void PararSom()
-    {
-        if (audioSlime != null)
-        {
-            audioSlime.Stop();
-            Destroy(audioSlime.gameObject);
-            audioSlime = null;
-        }
-    }
-
-    private void OnDestroy()
-    {
-        PararSom();
     }
 }

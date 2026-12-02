@@ -123,7 +123,6 @@ public class GameController : MonoBehaviour
         }
     }
 
-
     public void BotaoReiniciar() //Botao reiniciar do painel GameOver
     {
         Time.timeScale = 1f;
@@ -141,6 +140,9 @@ public class GameController : MonoBehaviour
             {
                 RespawnPlayer(coracao);
             }
+            
+            AudioManager.Instance.TocarMusica();
+            AudioManager.Instance.TocarSomInterface(somBotao);
 
             bossArenaAtiva.ReiniciarBatalha();
             return;
@@ -148,7 +150,8 @@ public class GameController : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().name); 
 
         if (AudioManager.Instance != null)
-        AudioManager.Instance.TocarSomInterface(somBotao); 
+        AudioManager.Instance.TocarSomInterface(somBotao);
+            
     }
     
 

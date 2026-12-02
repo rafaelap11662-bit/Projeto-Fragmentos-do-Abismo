@@ -7,7 +7,6 @@ public class Demonoide : MonoBehaviour
     private MorteInimigo morteInimigo;
     private float perseguicao = 3f;
     [SerializeField] private float speed;
-    [SerializeField] private bool ground = true;
     [SerializeField] private SpriteRenderer sprite;
     [SerializeField] private Animator anim;
     [SerializeField] private Transform ataquePoint;
@@ -45,8 +44,8 @@ public class Demonoide : MonoBehaviour
 
     [Header ("Som do Demonoide 2D")]
     [SerializeField] private AudioClip somEsquiva;
+    [SerializeField] private AudioSource audioAtual;
 
-    private AudioSource audioDemonoide;
 
     void Start()
     {
@@ -55,7 +54,7 @@ public class Demonoide : MonoBehaviour
 
         if(somCorrida != null && AudioManager.Instance != null)
         {
-            audioDemonoide = AudioManager.Instance.TocarSomObjetos(somCorrida, transform, volume, somDistanciaMinima, somdistanciaMaxima);
+            AudioManager.Instance.TocarSomObjetos(audioAtual,somCorrida, volume, somDistanciaMinima, somdistanciaMaxima);
         }
     }
 
@@ -63,7 +62,7 @@ public class Demonoide : MonoBehaviour
     {
         if(morteInimigo != null && morteInimigo.morto == true)
         {
-            PararSom();
+            AudioManager.Instance.PararSomObjetos(audioAtual);
             return;
         }
 
@@ -113,19 +112,21 @@ public class Demonoide : MonoBehaviour
 
     private void ProcurarPlayer()
     {
-    Collider2D[] colisores = Physics2D.OverlapCircleAll(transform.position,visao);
+        Collider2D colisor = Physics2D.OverlapCircle( transform.position, visao, playerLayer);
 
-    foreach (Collider2D colisor in colisores)
-    {
-        if (colisor.CompareTag("Player"))
+        if (colisor != null)
         {
-            alvo = colisor.transform;
-            return;
-        }
-    }
+            jogador playerEncontrado = colisor.GetComponentInParent<jogador>();
 
+            if (playerEncontrado != null)
+            {
+                alvo = playerEncontrado.transform;
+                return;
+            }
+        }
         alvo = null;
     }
+
 
     private void SeguirPlayer()
     {
@@ -237,20 +238,5 @@ public class Demonoide : MonoBehaviour
         }
 
         esquivando = false;
-    }
-
-    private void PararSom()
-    {
-        if (audioDemonoide != null)
-        {
-            audioDemonoide.Stop();
-            Destroy(audioDemonoide.gameObject);
-            audioDemonoide = null;
-        }
-    }
-
-    private void OnDestroy()
-    {
-        PararSom();
     }
 }
