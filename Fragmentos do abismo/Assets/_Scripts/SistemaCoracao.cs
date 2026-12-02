@@ -55,6 +55,7 @@ public class SistemaCoracao : MonoBehaviour
         }
     }
 
+
     void ChamarRespawn()
     {
         GameController.instance.RespawnPlayer(this);
