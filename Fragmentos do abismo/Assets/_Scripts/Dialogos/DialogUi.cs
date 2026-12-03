@@ -19,12 +19,6 @@ public class DialogUi : MonoBehaviour
         caixaDialogo = transform.GetChild(0).GetComponent<Image>();
         dialogText   = transform.GetChild(1).GetComponent<TextMeshProUGUI>();
     }
-
-    void Start()
-    {
-        
-    }
-
    
     void Update()
     {

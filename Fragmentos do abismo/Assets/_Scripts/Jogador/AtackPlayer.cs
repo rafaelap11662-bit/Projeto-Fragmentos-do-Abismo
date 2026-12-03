@@ -4,14 +4,14 @@ public class AtackPlayer : MonoBehaviour
 {
     private jogador jogador;
     public Animator animator;
-    public Transform ataquePoint;                               // Ponto onde o ataque será detectado
-    public float ataqueRanger = 0.5f;                           // Alcance do ataque
-    public LayerMask inimigoLayers;                             // Layer dos inimigos
+    public Transform ataquePoint;                               
+    public float ataqueRanger = 0.5f;                          
+    public LayerMask inimigoLayers;                             
 
-    private int combo;                                          // Variável que controla o número atual do combo
-    private float comboTime;                                    // Tempo restante para continuar o combo
-    public float startComboTime = 1.5f;                         // Tempo máximo entre ataques antes do combo resetar
-    private bool podeAtacar = true;                             // Variável para controlar se o jogador pode atacar ou não 
+    private int combo;                                          
+    private float comboTime;                                   
+    public float startComboTime = 1.5f;                        
+    private bool podeAtacar = true;                             
 
     [Header ("Sons dos ataques")]
     [SerializeField] private AudioClip somAtaque1;
@@ -27,60 +27,60 @@ public class AtackPlayer : MonoBehaviour
 
     void Update()
     {
-        if(comboTime > 0)                                       // Verifica se ainda existe tempo para continuar o combo
+        if(comboTime > 0)                                       
         {
-            comboTime -= Time.deltaTime;                        // Diminui o tempo do combo usando o tempo real do jogo
+            comboTime -= Time.deltaTime;                       
         }
         else
         {
-            combo = 0;                                          // Reseta o combo caso o tempo acabe
+            combo = 0;                                         
         }
 
-        if((Input.GetKeyDown(KeyCode.K) || Input.GetKeyDown(KeyCode.JoystickButton2)) && podeAtacar)                         // Verifica se a tecla K foi pressionada
+        if((Input.GetKeyDown(KeyCode.K) || Input.GetKeyDown(KeyCode.JoystickButton2)) && podeAtacar)                         
         {
-            Ataque();                                           // Chama a função de ataque
+            Ataque();                                           
         }
     }
 
     
     void Ataque() 
     {
-        podeAtacar = false;                                    // Impede que o jogador ataque novamente até que a animação termine
+        podeAtacar = false;                                   
         jogador.atacando = true;
         combo++;
 
-        comboTime = startComboTime;                             // Reinicia o tempo do combo
+        comboTime = startComboTime;                             
 
-        if(combo > 3)                                           // Limita o combo até 3 ataques
+        if(combo > 3)                                       
         {
-            combo = 1;                                          // Volta para o primeiro ataque
+            combo = 1;                                          
         }
 
-        if(combo == 1)                                          // Se o combo for igual a 1
+        if(combo == 1)                                          
         {   
-            animator.SetTrigger("Atack01");                     // Ativa a animação do primeiro ataque
+            animator.SetTrigger("Atack01");                     
             AudioManager.Instance.TocarSomSFXJogador(somAtaque1);
         }
 
-        if(combo == 2)                                          // Se o combo for igual a 2
+        if(combo == 2)                                         
         {
-            animator.SetTrigger("Atack02");                     // Ativa a animação do segundo ataque
+            animator.SetTrigger("Atack02");                     
             AudioManager.Instance.TocarSomSFXJogador(somAtaque2);
         }
 
-        if(combo == 3)                                          // Se o combo for igual a 3
+        if(combo == 3)                                         
         {
-            animator.SetTrigger("Atack03");                     // Ativa a animação do terceiro ataque
+            animator.SetTrigger("Atack03");                     
             AudioManager.Instance.TocarSomSFXJogador(somAtaque3);
         }
 
 
 
-        // Cria uma área circular de ataque e detecta todos os inimigos dentro dela
+        
         Collider2D[] hitInimigos = Physics2D.OverlapCircleAll(ataquePoint.position, ataqueRanger, inimigoLayers);
 
         
-        foreach(Collider2D inimigo in hitInimigos)                      // Percorre todos os inimigos atingidos
+        foreach(Collider2D inimigo in hitInimigos)                      
         {
 
             Boss boss = inimigo.GetComponent<Boss>();
@@ -93,7 +93,7 @@ public class AtackPlayer : MonoBehaviour
             {
                 MorteInimigo morte = inimigo.GetComponent<MorteInimigo>();
 
-                if (morte == null) //
+                if (morte == null)
                     continue;
 
                 bool recebeuDano = morte.danoInimigo(1);
@@ -102,7 +102,7 @@ public class AtackPlayer : MonoBehaviour
                     continue;
                 }
 
-                Vector2 direcaoKnockback = (inimigo.transform.position - transform.position).normalized;         // Calcula a direção do knockback
+                Vector2 direcaoKnockback = (inimigo.transform.position - transform.position).normalized;
 
                 KBInimigo knockback = inimigo.GetComponent<KBInimigo>();
 
@@ -112,7 +112,7 @@ public class AtackPlayer : MonoBehaviour
                 }
         }
 
-        Invoke(nameof(liberarAtaque), 0.4f);                            // Permite que o jogador ataque novamente após um curto período de tempo
+        Invoke(nameof(liberarAtaque), 0.4f);                           
     }
 
     private void liberarAtaque()
@@ -121,9 +121,9 @@ public class AtackPlayer : MonoBehaviour
         jogador.atacando = false;
     }
 
-    // Para conseguir ver o AtaquePoint
-    private void OnDrawGizmos()
+    
+    /*private void OnDrawGizmos()
     {
         Gizmos.DrawWireSphere(ataquePoint.position, ataqueRanger);
-    }
+    }*/
 }

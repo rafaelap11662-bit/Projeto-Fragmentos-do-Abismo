@@ -15,6 +15,6 @@ MonoBehaviour:
   talkScript:
   - texto: "Noah:\n\tMinha espada..."
   - texto: "Noah:\n\tEu j\xE1 enfrentei criaturas como aquelas antes..."
-  - texto: "Noah:\n\tMeu corpo parece conhecer cada movimento, mesmo quando minha
+  - texto: "Noah:\n\tMeu corpo parece conhecer cada movimento, \n\tmesmo quando minha
       mente n\xE3o se lembra."
   - texto: "Noah:\n\tQuem eu era antes de chegar aqui?"

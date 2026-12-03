@@ -12,32 +12,32 @@ public class DamagePlayer : MonoBehaviour
         jogador player = collision.gameObject.GetComponent<jogador>();
 
         
-        if(player.isInvencivel)                                                   // Se o jogador estiver invencível, cancela o dano
+        if(player.isInvencivel)                                                   
             return;
 
-        player.KBCount = player.KBTime;                                           // Reinicia o tempo do Knockback
+        player.KBCount = player.KBTime;                                           
 
-        if(collision.transform.position.x <= transform.position.x)                // Verifica se o jogador está à esquerda do inimigo
+        if(collision.transform.position.x <= transform.position.x)                
         {
-            player.isKnockRight = true;                                           // Define que o Knockback será para a esquerda
+            player.isKnockRight = true;                                           
         }
         else
         {
-            player.isKnockRight = false;                                          // Define que o Knockback será para a direita
+            player.isKnockRight = false;                                          
         }
 
-        player.receberDano(dano);                                                 // Chama a função de receber dano no jogador
+        player.receberDano(dano);                                                 
 
-        //AudioManager.Instance.TocarSomArmadilha(somDoObjeto);
+      
 
         if (player.coracao.vida <= 0) 
         {
             return;
         }
 
-        player.anim.SetTrigger("TakeDamage");                                     // Ativa a animação de dano do jogador
+        player.anim.SetTrigger("TakeDamage");                                     
 
-        StartCoroutine(player.Invencibilidade());                                 // Inicia a Coroutine de invencibilidade temporária
+        StartCoroutine(player.Invencibilidade());                                 
     }
     }
 
@@ -48,32 +48,32 @@ public class DamagePlayer : MonoBehaviour
         jogador player = collision.gameObject.GetComponent<jogador>();
 
         
-        if(player.isInvencivel)                                                   // Se o jogador estiver invencível, cancela o dano
+        if(player.isInvencivel)                                                   
             return;
 
-        player.KBCount = player.KBTime;                                           // Reinicia o tempo do Knockback
+        player.KBCount = player.KBTime;                                           
 
-        if(collision.transform.position.x <= transform.position.x)                // Verifica se o jogador está à esquerda do inimigo
+        if(collision.transform.position.x <= transform.position.x)                
         {
-            player.isKnockRight = true;                                           // Define que o Knockback será para a esquerda
+            player.isKnockRight = true;                                           
         }
         else
         {
-            player.isKnockRight = false;                                          // Define que o Knockback será para a direita
+            player.isKnockRight = false;                                          
         }
 
-        player.receberDano(dano);                                                 // Chama a função de receber dano no jogador
+        player.receberDano(dano);                                                 
 
-        //AudioManager.Instance.TocarSomArmadilha(somDoObjeto);
+        
 
         if (player.coracao.vida <= 0)
         {
             return;
         }
         
-        player.anim.SetTrigger("TakeDamage");                                       // Ativa a animação de dano do jogador
+        player.anim.SetTrigger("TakeDamage");                                       
 
-        StartCoroutine(player.Invencibilidade());                                 // Inicia a Coroutine de invencibilidade temporária
+        StartCoroutine(player.Invencibilidade());                                 
     }
     }
 }

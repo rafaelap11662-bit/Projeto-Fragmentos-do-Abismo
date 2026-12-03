@@ -53,13 +53,13 @@ public class slime : MonoBehaviour
         bool wall = Physics2D.Raycast( wallCheck.position, transform.right, 0.2f, groundLayer);
 
         
-        // vira se não tiver chão ou tiver parede
+
         if (!ground || wall)
         {
             speed *= -1;
         }
 
-        // rotação
+        
         if (speed > 0 && !rotacao) 
         {
             Flip();
@@ -69,11 +69,11 @@ public class slime : MonoBehaviour
             Flip();
         }
 
-        // debug
+        
         Debug.DrawRay(wallCheck.position, transform.right * 0.2f, Color.red);
     }
 
-    //funcao para virar o slime
+    
     private void Flip()
     {
         rotacao = !rotacao;
@@ -84,7 +84,6 @@ public class slime : MonoBehaviour
     }
 
 
-    // Detecta colisao com outro slime 
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Slime"))
