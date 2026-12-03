@@ -66,13 +66,12 @@ public class jogador : MonoBehaviour
            rbPlayer.linearVelocity = new Vector2(rbPlayer.linearVelocity.x, rbPlayer.linearVelocity.y * 0.5f);
     }
 
-    // Para visualizar a caixa de colisão do chão no editor, para ajudar 
-    // ajustar a posição e o tamanho da caixa de colisão corretamente.
+
 
     /*void OnDrawGizmos()    
     {
-    Gizmos.color = Color.green;                                                 // Define a cor do Gizmo como verde
-    Gizmos.DrawWireCube(groundCheck.position, new Vector2(0.6f, 0.3f));         // Desenha uma caixa
+    Gizmos.color = Color.green;                                                
+    Gizmos.DrawWireCube(groundCheck.position, new Vector2(0.6f, 0.3f));         
     }*/
 
     void FixedUpdate()
@@ -98,23 +97,23 @@ public class jogador : MonoBehaviour
     // Função responsável pela lógica de Knockback (empurrão ao tomar dano)
     void KnockLogica()              
     {
-        if(KBCount < 0)                                                         // Verifica se o tempo do Knockback acabou
+        if(KBCount < 0)                                                       
         {
             KBforce = kbForceNormal; 
-            Move();                                                             // Permite o jogador se mover normalmente
+            Move();                                                           
         }
         else
         {
-            if(isKnockRight == true)                                            // Se o inimigo estiver à direita do player
+            if(isKnockRight == true)                                            
             {
-                rbPlayer.linearVelocity = new Vector2(-KBforce, KBforce);       // Empurra o jogador para a esquerda e para cima
+                rbPlayer.linearVelocity = new Vector2(-KBforce, KBforce);      
             }
-            if(isKnockRight == false)                                           // Se o inimigo estiver à esquerda do player
+            if(isKnockRight == false)                                           
             {
-                rbPlayer.linearVelocity = new Vector2(KBforce, KBforce);        // Empurra o jogador para a direita e para cima
+                rbPlayer.linearVelocity = new Vector2(KBforce, KBforce);        
             }
         }
-        KBCount -= Time.deltaTime;                                              // diminui o tempo para o player não ficar em estado de Knockback
+        KBCount -= Time.deltaTime;                                              
     }
 
     void Move()
@@ -136,13 +135,13 @@ public class jogador : MonoBehaviour
         
     }
     
-    void MoveAnim()                 // Animação de RUN/IDLE
+    void MoveAnim()                
     {
         anim.SetFloat("HorizontalAnim", rbPlayer.linearVelocity.x);
     }
 
 
-    void JumpPlayer()               //Pulo do Jogador
+    void JumpPlayer()               
     {
         if (isJump){
         rbPlayer.linearVelocity = Vector2.up * jumpForce;
@@ -162,7 +161,7 @@ public class jogador : MonoBehaviour
     }
 
 
-    public void BloquearPulo(float tempo) // chamado no GameController por causa do controle 
+    public void BloquearPulo(float tempo)
     {
         tempoBloqueioPulo = tempo;
         isJump = false;
